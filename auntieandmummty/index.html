@@ -70,10 +70,10 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const BRS=[{k:'A',h:'auntie',label:'Option 1 · Auntie & Mummty',name:'AUNTIE & MUMMTY'},{k:'G',h:'grammy',label:'Option 2 · Grammy & Mummy',name:'GRAMMY & MUMMY'}];
+const BRS=[{k:'A',h:'auntie',label:'Option 1 · Auntie & Mummty',name:'AUNTIE & MUMMTY'},{k:'G',h:'grammy',label:'Option 2 · Grammy & Mummy',name:'GRAMMY & MUMMY'},{k:'N',h:'granny',label:'Option 3 · Granny & Mummy',name:'GRANNY & MUMMY'}];
 const SZS=[{k:'750g',label:'750 g',W:220,H:305,seal:15,sub:'750 g (5 × 150 g)'},{k:'1kg',label:'1 kg',W:220,H:295,seal:15,sub:'1 kg'},{k:'500g',label:'500 g',W:175,H:225,seal:12,sub:'500 g'},{k:'150g',label:'150 g',W:110,H:170,seal:8,sub:'150 g'}];
 const ORS=[{k:'V',h:'vertical',label:'Vertical'},{k:'H',h:'horizontal',label:'Horizontal'}];
-function fromHash(){ const h=(location.hash||'').slice(1).toLowerCase(); return {b:h.includes('grammy')?'G':'A', z:(SZS.find(z=>h.split('-').includes(z.k))||SZS[0]).k, o:h.includes('horizontal')?'H':'V'}; }
+function fromHash(){ const h=(location.hash||'').slice(1).toLowerCase(); return {b:h.includes('granny')?'N':h.includes('grammy')?'G':'A', z:(SZS.find(z=>h.split('-').includes(z.k))||SZS[0]).k, o:h.includes('horizontal')?'H':'V'}; }
 const q=new URLSearchParams(location.search);
 let cur=fromHash();
 
@@ -170,7 +170,7 @@ function viewPos(k){ return new THREE.Vector3(...VIEWS[k]).normalize().multiplyS
 let target=null;
 function setView(k){ document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.k===k)); if(k==='spin'){ctl.autoRotate=true;target=null;} else if(k){ctl.autoRotate=false; target=viewPos(k);} }
 [['front','Front'],['angle','3/4'],['back','Back'],['spin','Spin']].forEach(([k,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.k=k; b.onclick=()=>setView(k); views.appendChild(b); });
-build(); setView(q.get('v')||'spin');
+build(); setView(Object.keys(VIEWS).includes(q.get('v'))?q.get('v'):'spin');
 window.addEventListener('hashchange',()=>{ const n=fromHash(); if(n.o!==cur.o||n.b!==cur.b||n.z!==cur.z){ cur=n; build(); resize(); } });
 function resize(){
   const mob=window.innerWidth<=700; const pnl=document.getElementById('panel');
